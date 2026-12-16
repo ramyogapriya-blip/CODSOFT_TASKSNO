@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduManage | Student Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">E</div><span>Edu<span class="brand-light">Manage</span></span></div>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-item active" href="#"><span>▦</span> Overview</a>
+      <a class="nav-item" href="#students"><span>♙</span> Students</a>
+      <a class="nav-item" href="#attendance"><span>✓</span> Attendance</a>
+      <div class="sidebar-bottom">
+        <div class="profile-avatar">AD</div>
+        <div><strong>Admin Demo</strong><small>Administrator</small></div>
+        <span class="more">•••</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><div class="eyebrow">CAMPUS ADMINISTRATION</div><h1>Dashboard overview</h1></div>
+        <div class="top-actions"><span class="today" id="today"></span><div class="top-avatar">AD</div></div>
+      </header>
+
+      <section class="welcome-row">
+        <div><h2>Good day, Admin 👋</h2><p>Here’s what’s happening at your institution today.</p></div>
+        <button class="primary-btn" id="addStudentBtn">＋ Add student</button>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total students</span><span class="stat-icon blue">♙</span></div><strong id="totalCount">0</strong><small class="muted">Registered students</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Present today</span><span class="stat-icon green">✓</span></div><strong id="presentCount">0</strong><small class="muted">Marked present today</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Absent today</span><span class="stat-icon orange">−</span></div><strong id="absentCount">0</strong><small class="muted">Marked absent today</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Courses</span><span class="stat-icon purple">▤</span></div><strong id="courseCount">0</strong><small class="muted">Distinct courses</small></article>
+      </section>
+
+      <section class="panel" id="students">
+        <div class="panel-heading">
+          <div><h3>Student directory</h3><p>Manage student profiles and academic details.</p></div>
+          <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search students..." /></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>STUDENT</th><th>ROLL NUMBER</th><th>COURSE</th><th>YEAR</th><th>ATTENDANCE</th><th>ACTIONS</th></tr></thead>
+            <tbody id="studentRows"><tr><td colspan="6" class="empty">Loading students...</td></tr></tbody>
+          </table>
+        </div>
+        <div class="table-footer"><span id="resultCount">0 students</span><span>Demo data is stored locally on this server.</span></div>
+      </section>
+
+      <section class="panel attendance-panel" id="attendance">
+        <div class="panel-heading"><div><h3>Quick attendance</h3><p>Mark today’s attendance for a student.</p></div></div>
+        <div class="attendance-form">
+          <select id="attendanceStudent"><option value="">Choose a student</option></select>
+          <select id="attendanceStatus"><option>Present</option><option>Absent</option></select>
+          <button class="secondary-btn" id="markAttendanceBtn">Save attendance</button>
+        </div>
+      </section>
+      <footer>EduManage Student Management System <span>CodSoft Internship · Task 1</span></footer>
+    </main>
+  </div>
+
+  <dialog id="studentDialog">
+    <form id="studentForm" method="dialog">
+      <div class="modal-heading"><div><div class="eyebrow">STUDENT RECORD</div><h2 id="modalTitle">Add student</h2></div><button type="button" class="close-btn" id="closeDialog">×</button></div>
+      <input type="hidden" id="studentId" />
+      <label>Full name<input id="name" required placeholder="e.g. Ananya Kumar" /></label>
+      <label>Email address<input id="email" type="email" required placeholder="student@example.com" /></label>
+      <div class="form-grid">
+        <label>Roll number<input id="rollNo" required placeholder="CSBS001" /></label>
+        <label>Course<input id="course" required placeholder="B.Tech CSBS" /></label>
+      </div>
+      <label>Academic year<select id="year" required><option value="">Select year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></label>
+      <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelDialog">Cancel</button><button type="submit" class="primary-btn">Save student</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
