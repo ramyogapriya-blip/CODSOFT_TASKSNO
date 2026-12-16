@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerNest | Find your next opportunity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">C</span>Career<span>Nest</span></a>
+  <nav><a href="#jobs">Find jobs</a><a href="#how">How it works</a></nav>
+  <div class="account-actions" id="accountActions"><button class="btn-plain" id="loginOpen">Sign in</button><button class="btn-dark" id="registerOpen">Create account</button></div>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy"><span class="eyebrow"><i></i> YOUR NEXT CHAPTER STARTS HERE</span>
+    <h1>Find work that<br><em>moves you forward.</em></h1>
+    <p>Discover opportunities, connect with growing teams, and take the next step in your career.</p>
+    <div class="hero-actions"><a class="btn-dark" href="#jobs">Explore open roles <span>↗</span></a><button class="btn-outline" id="heroRecruiter">I'm hiring</button></div>
+    <div class="hero-stats"><div><strong>Find</strong><small>your fit</small></div><div><strong>Apply</strong><small>with ease</small></div><div><strong>Grow</strong><small>with confidence</small></div></div>
+  </div>
+  <div class="hero-visual"><div class="visual-card card-main"><div class="mini-label">A GOOD PLACE TO GROW</div><div class="visual-illustration">✦</div><div class="visual-caption"><b>Make your next move.</b><span>Opportunities are waiting.</span></div></div><div class="floating-note note-one">↗ New opportunities</div><div class="floating-note note-two">✧ Your future, in focus</div><div class="visual-dot dot-a"></div><div class="visual-dot dot-b"></div></div>
+</section>
+
+<section class="search-section" id="jobs"><div class="section-head"><div><span class="eyebrow">THE RIGHT ROLE IS OUT THERE</span><h2>Explore open positions</h2><p>Search roles by title, company, skills, or location.</p></div><span class="open-count" id="jobCount">Loading roles...</span></div>
+  <form class="search-bar" id="searchForm"><label><span>⌕</span><input id="query" placeholder="Job title, company or skill"></label><label><span>⌖</span><input id="location" placeholder="City or location"></label><select id="jobType"><option value="">All job types</option><option>Full-time</option><option>Part-time</option><option>Internship</option><option>Contract</option><option>Remote</option></select><button class="btn-dark" type="submit">Search jobs</button></form>
+  <div class="job-layout"><div class="job-list" id="jobList"><div class="empty">Loading opportunities...</div></div><aside class="side-panel"><div class="side-icon">✦</div><h3>Small steps.<br><em>Big possibilities.</em></h3><p>Create a candidate profile, upload your resume, and keep track of every application in one place.</p><button class="btn-outline full" id="sideRegister">Get started</button><div class="side-divider"></div><small>ARE YOU A RECRUITER?</small><p class="side-small">Build your team by sharing your next opportunity.</p><button class="text-link" id="sideRecruiter">Post a job ↗</button></aside></div>
+</section>
+
+<section class="how-section" id="how"><span class="eyebrow">A CLEARER WAY FORWARD</span><h2>Make your next move in <em>three steps.</em></h2><div class="steps"><article><span>01</span><div class="step-icon">◎</div><h3>Discover</h3><p>Search open roles and find opportunities that match your interests.</p></article><article><span>02</span><div class="step-icon">↗</div><h3>Apply</h3><p>Share your details and attach your resume to submit an application.</p></article><article><span>03</span><div class="step-icon">✧</div><h3>Track</h3><p>Follow your application status as recruiters review your profile.</p></article></div></section>
+</main>
+<footer><a class="brand brand-light" href="#"><span class="brand-mark">C</span>Career<span>Nest</span></a><span>CodSoft Internship · Full Stack Web Development · Task 3</span><span>Built to connect talent and opportunity.</span></footer>
+
+<div class="modal-backdrop" id="authBackdrop"><section class="modal"><button class="modal-close" id="authClose">×</button><span class="eyebrow">WELCOME TO CAREERNEST</span><h2 id="authTitle">Create your account</h2><p id="authSubtitle">A new opportunity could be one click away.</p>
+<form id="authForm"><div id="nameField"><label>Full name<input name="name" required placeholder="Your name"></label></div><label>Email address<input name="email" type="email" required placeholder="you@example.com"></label><label>Password<input name="password" type="password" minlength="8" required placeholder="At least 8 characters"></label><div id="roleField"><label>Account type<select name="role" id="roleSelect"><option value="candidate">Candidate</option><option value="recruiter">Recruiter</option></select></label></div><div id="companyField" class="hidden"><label>Company name<input name="company" placeholder="Your company"></label></div><button class="btn-dark full" id="authSubmit" type="submit">Create account</button></form><div class="modal-switch" id="authSwitch">Already registered? <button id="switchAuth">Sign in</button></div></section></div>
+
+<div class="modal-backdrop" id="applyBackdrop"><section class="modal"><button class="modal-close" id="applyClose">×</button><span class="eyebrow">TAKE THE NEXT STEP</span><h2>Apply for this role</h2><p id="applyJobTitle">Attach your latest resume.</p><form id="applyForm" enctype="multipart/form-data"><label>Resume (PDF, DOC or DOCX)<input type="file" name="resume" accept=".pdf,.doc,.docx" required></label><small class="hint">Maximum file size: 5 MB.</small><button class="btn-dark full" type="submit">Submit application</button></form></section></div>
+
+<div class="dashboard-backdrop" id="dashboardBackdrop"><section class="dashboard"><div class="dash-head"><div><span class="eyebrow">YOUR CAREERNEST WORKSPACE</span><h2 id="dashTitle">Dashboard</h2></div><button class="modal-close" id="dashClose">×</button></div><div class="dash-tabs" id="dashTabs"></div><div id="dashContent"></div></section></div>
+<div id="toast" role="status"></div>
+<script src="/app.js"></script>
+</body></html>
