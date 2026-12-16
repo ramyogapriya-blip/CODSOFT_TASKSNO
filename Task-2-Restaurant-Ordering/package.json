@@ -1,0 +1,13 @@
+{
+  "name": "codsoft-restaurant-ordering",
+  "version": "1.0.0",
+  "description": "CodSoft Full Stack Web Development Task 2 - Restaurant Ordering Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

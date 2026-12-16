@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DineDesk | Restaurant Ordering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#"><span class="brand-icon">D</span>Dine<span>Desk</span></a>
+    <nav><a href="#menu">Menu</a><a href="#orders">My orders</a><a href="#reserve">Reservations</a></nav>
+    <button class="cart-button" id="openCart">🛒 Cart <b id="cartCount">0</b></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">GOOD FOOD. GOOD MOOD.</span>
+        <h1>Your table.<br><em>Your taste.</em></h1>
+        <p>Freshly prepared favourites, made to brighten your day. Order online or reserve your seat.</p>
+        <a class="hero-cta" href="#menu">Explore the menu <span>→</span></a>
+        <div class="hero-note"><span>✦</span> Made fresh when you order</div>
+      </div>
+      <div class="hero-art"><div class="food-orbit orbit-one"></div><div class="food-orbit orbit-two"></div><div class="hero-plate">🍕</div><div class="floating-chip chip-top">✦ Fresh ingredients</div><div class="floating-chip chip-bottom">♥ Made with care</div></div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="section-heading"><div><span class="eyebrow">FROM OUR KITCHEN</span><h2>Explore our menu</h2><p>A little something for every craving.</p></div><div class="menu-search"><span>⌕</span><input id="searchMenu" placeholder="Search dishes..." type="search"></div></div>
+      <div class="categories" id="categories"></div>
+      <div class="menu-grid" id="menuGrid"><div class="loading">Preparing the menu...</div></div>
+    </section>
+
+    <section class="reservation-section" id="reserve">
+      <div><span class="eyebrow">MAKE IT A MOMENT</span><h2>Save a seat<br><em>for something good.</em></h2><p>Planning a catch-up or a family dinner? Send us a table request.</p></div>
+      <form id="reservationForm" class="reservation-card">
+        <h3>Book a table</h3>
+        <label>Your name<input name="name" required placeholder="Full name"></label>
+        <label>Phone number<input name="phone" required placeholder="Phone number"></label>
+        <div class="two-col"><label>Date<input name="date" type="date" required id="reservationDate"></label><label>Time<select name="time" required><option value="">Choose time</option><option>12:00 PM</option><option>1:00 PM</option><option>6:00 PM</option><option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option></select></label></div>
+        <label>Guests<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+        <button class="primary-button" type="submit">Request reservation</button>
+        <small>Reservation requests are saved for restaurant staff to review.</small>
+      </form>
+    </section>
+
+    <section class="orders-section" id="orders">
+      <div class="section-heading"><div><span class="eyebrow">ORDER UPDATES</span><h2>Recent orders</h2><p>Track orders placed from this browser.</p></div><button class="outline-button" id="refreshOrders">Refresh orders ↻</button></div>
+      <div id="ordersList" class="orders-list"><p class="empty-state">Your orders will appear here after checkout.</p></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-icon">D</span>Dine<span>Desk</span></a><span>CodSoft Internship · Full Stack Web Development · Task 2</span></footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header"><div><span class="eyebrow">YOUR SELECTION</span><h2>Your cart</h2></div><button class="close-button" id="closeCart">×</button></div>
+    <div id="cartItems" class="cart-items"><p class="empty-state">Your cart is waiting for something tasty.</p></div>
+    <div class="cart-summary"><div><span>Subtotal</span><strong id="subtotal">₹0</strong></div><div><span>Delivery</span><strong id="delivery">₹0</strong></div><div class="total-line"><span>Total</span><strong id="total">₹0</strong></div></div>
+    <form id="checkoutForm" class="checkout-form"><h3>Delivery details</h3><input name="customer" required placeholder="Your name"><input name="phone" required placeholder="Phone number"><textarea name="address" required placeholder="Delivery address"></textarea><button class="primary-button" type="submit">Place order</button><small>Demo checkout. No real payment is collected.</small></form>
+  </aside>
+  <div id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
